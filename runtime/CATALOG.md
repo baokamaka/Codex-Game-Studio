@@ -1,0 +1,138 @@
+# Game Studio directory
+
+Use the skill name in a Codex message. Request an agent by role, for example “Use the game-designer agent to review the scoring loop.”
+
+## Workflows
+
+- **$game-studio** — 游戏工作室总入口。
+
+- **[`$adopt`](@@CODEX_HOME@@/skills/adopt/SKILL.md)** — Brownfield audit — do existing artifacts actually work? Numbered migration plan. Unlike $project-stage-detect, checks compliance not existence.
+- **[`$architecture-decision`](@@CODEX_HOME@@/skills/architecture-decision/SKILL.md)** — Create an ADR documenting a technical decision: context, alternatives considered, consequences.
+- **[`$architecture-review`](@@CODEX_HOME@@/skills/architecture-review/SKILL.md)** — Traceability matrix mapping GDD requirements to ADRs. Finds gaps, cross-ADR conflicts, engine compatibility. PASS/CONCERNS/NOT ASSESSED/FAIL.
+- **[`$art-bible`](@@CODEX_HOME@@/skills/art-bible/SKILL.md)** — Author the Art Bible — visual identity gating asset production. Run before /map-systems.
+- **[`$asset-audit`](@@CODEX_HOME@@/skills/asset-audit/SKILL.md)** — Audit assets against naming conventions, file size budgets, format standards. Finds orphaned assets, missing references.
+- **[`$asset-spec`](@@CODEX_HOME@@/skills/asset-spec/SKILL.md)** — Per-asset visual specs plus AI generation prompts from GDDs and character profiles. After the art bible.
+- **[`$balance-check`](@@CODEX_HOME@@/skills/balance-check/SKILL.md)** — Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'.
+- **[`$brainstorm`](@@CODEX_HOME@@/skills/brainstorm/SKILL.md)** — Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over.
+- **[`$bug-report`](@@CODEX_HOME@@/skills/bug-report/SKILL.md)** — Structured bug report from a description, or analyze code for potential bugs. Reproduction steps, severity.
+- **[`$bug-triage`](@@CODEX_HOME@@/skills/bug-triage/SKILL.md)** — Re-evaluate open bugs — priority vs severity, assign to sprints, surface systemic trends. Run when the count grows.
+- **[`$changelog`](@@CODEX_HOME@@/skills/changelog/SKILL.md)** — Compatibility alias for explicit $changelog requests. Old name of /write-changelog. Prints one line, then runs $write-changelog.
+- **[`$code-review`](@@CODEX_HOME@@/skills/code-review/SKILL.md)** — Architectural review of written code: coding standards, SOLID, testability, performance.
+- **[`$consistency-check`](@@CODEX_HOME@@/skills/consistency-check/SKILL.md)** — Scan GDDs against the entity registry for cross-document conflicts. Grep-first approach targets conflicting sections, different stats.
+- **[`$content-audit`](@@CODEX_HOME@@/skills/content-audit/SKILL.md)** — Audit GDD content counts against what's implemented — planned vs built.
+- **[`$create-architecture`](@@CODEX_HOME@@/skills/create-architecture/SKILL.md)** — Author the architecture blueprint before code is written. Validates decisions against the pinned engine, flags knowledge gaps.
+- **[`$create-control-manifest`](@@CODEX_HOME@@/skills/create-control-manifest/SKILL.md)** — Builds a short list of must-do and never-do coding rules per system from accepted ADRs. Use when the user wants programmer rules or a cheat sheet from the ADRs, or needs it regenerated after ADR changes.
+- **[`$create-epics`](@@CODEX_HOME@@/skills/create-epics/SKILL.md)** — Turns the GDDs and architecture into epics, one per architectural module. Use when the user wants to break the game into epics or plan the work before writing stories. Not for splitting one epic into stories.
+- **[`$create-stories`](@@CODEX_HOME@@/skills/create-stories/SKILL.md)** — Breaks one epic into implementable stories with acceptance criteria. Use when the user wants stories for an epic or the next batch of work to build. Not for turning the whole design into epics.
+- **[`$cut`](@@CODEX_HOME@@/skills/cut/SKILL.md)** — Proposes cuts and a polish list to finish the game from its brief and what is built; the person picks each cut. A game to sell also gets a release date and a feature freeze. Use when asked what to cut, how to finish or ship it, or for a polish list.
+- **[`$day-one-patch`](@@CODEX_HOME@@/skills/day-one-patch/SKILL.md)** — Day-one launch patch — focused fix for known issues found after gold master. Mini-sprint with QA gate and rollback.
+- **[`$design-review`](@@CODEX_HOME@@/skills/design-review/SKILL.md)** — Reviews one design document for completeness, internal consistency, implementability, and design standards. Before handing to programmers.
+- **[`$design-system`](@@CODEX_HOME@@/skills/design-system/SKILL.md)** — Section-by-section GDD authoring for one system — walks through each required section, cross-references dependencies.
+- **[`$dev-story`](@@CODEX_HOME@@/skills/dev-story/SKILL.md)** — Implements one story in code with tests, following its ADRs. Use when the user says to build, implement or start working on a story. Not for checking readiness beforehand or closing the story after.
+- **[`$estimate`](@@CODEX_HOME@@/skills/estimate/SKILL.md)** — Estimate task effort from complexity, dependencies, velocity, risk. Structured estimate with confidence levels.
+- **[`$gate-check`](@@CODEX_HOME@@/skills/gate-check/SKILL.md)** — Ready to advance between development stages? PASS/CONCERNS/NOT ASSESSED/FAIL with blockers and required artifacts. 'Can we move to production?'
+- **[`$help`](@@CODEX_HOME@@/skills/help/SKILL.md)** — Compatibility alias for explicit $help requests. Old name of /next-step. Prints one line, then runs $next-step.
+- **[`$hotfix`](@@CODEX_HOME@@/skills/hotfix/SKILL.md)** — Emergency fix bypassing normal sprint process — hotfix branch, approvals tracked, backport verified, full audit trail.
+- **[`$launch-checklist`](@@CODEX_HOME@@/skills/launch-checklist/SKILL.md)** — Launch readiness across every department: code, content, store, marketing, community, infrastructure, legal, go/no-go sign-offs.
+- **[`$localize`](@@CODEX_HOME@@/skills/localize/SKILL.md)** — Localization pipeline — find hardcoded strings, extract string tables, cultural review, VO, RTL, enforce string freeze.
+- **[`$map-systems`](@@CODEX_HOME@@/skills/map-systems/SKILL.md)** — Decompose a concept into individual systems, map dependencies, prioritize design order, create the systems index.
+- **[`$milestone-review`](@@CODEX_HOME@@/skills/milestone-review/SKILL.md)** — Milestone progress review — completeness, quality metrics, risk, go/no-go recommendation. At checkpoints or before a deadline.
+- **[`$next-step`](@@CODEX_HOME@@/skills/next-step/SKILL.md)** — Names the one next step: make a game, change it after play, grow it, or the next studio-mode step. Use when asked what to do next, or stuck.
+- **[`$onboard`](@@CODEX_HOME@@/skills/onboard/SKILL.md)** — Onboarding doc for a new contributor or agent — project state, conventions, priorities relevant to the specified role.
+- **[`$patch-notes`](@@CODEX_HOME@@/skills/patch-notes/SKILL.md)** — Player-facing patch notes from git history and changelogs. Translates developer language into player communication.
+- **[`$perf-profile`](@@CODEX_HOME@@/skills/perf-profile/SKILL.md)** — Performance profiling — find bottlenecks, measure against budgets, produce ranked optimization recommendations.
+- **[`$playtest-report`](@@CODEX_HOME@@/skills/playtest-report/SKILL.md)** — Structured playtest report template, or turn existing playtest notes into structured feedback.
+- **[`$project-settings`](@@CODEX_HOME@@/skills/project-settings/SKILL.md)** — Shows or changes a project setting and where its value comes from. Use to check or set one.
+- **[`$project-stage-detect`](@@CODEX_HOME@@/skills/project-stage-detect/SKILL.md)** — Analyze project state, detect stage, identify gaps, recommend next steps. 'Where are we in development?'
+- **[`$propagate-design-change`](@@CODEX_HOME@@/skills/propagate-design-change/SKILL.md)** — Finds architecture decisions (ADRs) made stale by a changed GDD and walks through resolving each. Use when the user changed a number or rule in a GDD and asks which ADRs or architecture decisions are now out of date.
+- **[`$prototype`](@@CODEX_HOME@@/skills/prototype/SKILL.md)** — Asks a few questions, writes a one-page brief, builds a playable browser game as one HTML folder it plays and screenshots; with an engine set, a throwaway engine or paper prototype. Ends on proceed, pivot or kill. Use when the user says make me a game, wants to try a game idea or mechanic, needs a quick spike, asks to change a game it made, or says they love or hate it.
+- **[`$qa-plan`](@@CODEX_HOME@@/skills/qa-plan/SKILL.md)** — QA test plan for a sprint — classifies stories by Logic/Integration/Visual/UI, covers automated tests, manual cases, smoke scope.
+- **[`$quick-design`](@@CODEX_HOME@@/skills/quick-design/SKILL.md)** — Lightweight spec for small changes — tuning adjustments, minor mechanics. Embeds directly into stories; skips full GDD.
+- **[`$regression-suite`](@@CODEX_HOME@@/skills/regression-suite/SKILL.md)** — Map test coverage to GDD critical paths, find fixed bugs lacking regression tests, flag drift from new features.
+- **[`$release-checklist`](@@CODEX_HOME@@/skills/release-checklist/SKILL.md)** — Pre-release checklist — build verification, certification requirements, store metadata, launch readiness.
+- **[`$retrospective`](@@CODEX_HOME@@/skills/retrospective/SKILL.md)** — Sprint or milestone retrospective from completed work, velocity, blockers. Actionable insights for the next iteration.
+- **[`$reverse-document`](@@CODEX_HOME@@/skills/reverse-document/SKILL.md)** — Writes missing design or architecture docs, or a game's brief, from code. Use when code or prototypes have no docs.
+- **[`$review-all-gdds`](@@CODEX_HOME@@/skills/review-all-gdds/SKILL.md)** — Holistic cross-GDD review — contradictions between systems, dominant strategies, economic imbalance, cognitive overload, pillar drift.
+- **[`$scope-check`](@@CODEX_HOME@@/skills/scope-check/SKILL.md)** — Scope creep check — current scope versus the original plan. Flags additions, quantifies bloat, recommends cuts. 'Any scope creep?' Finishing a game from its brief is $cut's.
+- **[`$security-audit`](@@CODEX_HOME@@/skills/security-audit/SKILL.md)** — Security audit — save tampering, cheat vectors, network exploits, data exposure, input validation. Before public or multiplayer release.
+- **[`$settings`](@@CODEX_HOME@@/skills/settings/SKILL.md)** — Compatibility alias for explicit $settings requests. Old name of /project-settings. Prints one line, then runs $project-settings.
+- **[`$setup-engine`](@@CODEX_HOME@@/skills/setup-engine/SKILL.md)** — Sets up and pins the engine version: web for a new project unless Godot, Unity or Unreal is named. Use to choose or upgrade it.
+- **[`$skill-improve`](@@CODEX_HOME@@/skills/skill-improve/SKILL.md)** — Improve a skill via a test-fix-retest loop — static checks, targeted fixes, keep or revert on score change.
+- **[`$skill-test`](@@CODEX_HOME@@/skills/skill-test/SKILL.md)** — Validate skill files for structural compliance and behavioral correctness. Four modes: static linter, spec, category rubric, audit.
+- **[`$smoke-check`](@@CODEX_HOME@@/skills/smoke-check/SKILL.md)** — Critical-path smoke gate before QA hand-off — runs the automated suite. A failed check means the build is not QA-ready.
+- **[`$soak-test`](@@CODEX_HOME@@/skills/soak-test/SKILL.md)** — Soak test protocol for extended play — what to observe and log for slow leaks, fatigue, late-appearing edge cases.
+- **[`$sprint-plan`](@@CODEX_HOME@@/skills/sprint-plan/SKILL.md)** — New or updated sprint plan from the current milestone, completed work, and available capacity.
+- **[`$sprint-status`](@@CODEX_HOME@@/skills/sprint-status/SKILL.md)** — Fast, concise sprint snapshot — burndown and emerging risks for situational awareness. 'How is the sprint going?'
+- **[`$start`](@@CODEX_HOME@@/skills/start/SKILL.md)** — Guides a first-time user through onboarding and picks the right workflow. Use when the user is new, just cloned or installed the studio, has no idea or engine yet, asks where to begin, or wants to bring in an existing game. A request for a game itself ('make me a game where...') is $prototype's.
+- **[`$story-done`](@@CODEX_HOME@@/skills/story-done/SKILL.md)** — Closes a finished story: verifies each acceptance criterion, checks for design or ADR deviations and updates its status. Use when the user says a story is done, finished or ready to close.
+- **[`$story-readiness`](@@CODEX_HOME@@/skills/story-readiness/SKILL.md)** — Checks whether a story is ready to implement: clear acceptance criteria, no open questions, valid ADR and dependencies. Use when the user asks if a story, or the sprint's stories, are ready to start or build.
+- **[`$team-audio`](@@CODEX_HOME@@/skills/team-audio/SKILL.md)** — Orchestrate the audio team — audio-director, sound-designer, technical-artist, gameplay-programmer — direction through implementation.
+- **[`$team-combat`](@@CODEX_HOME@@/skills/team-combat/SKILL.md)** — Orchestrate the combat team — game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, qa-tester — design through implement and validate.
+- **[`$team-level`](@@CODEX_HOME@@/skills/team-level/SKILL.md)** — Orchestrate the level team — level-designer, narrative-director, world-builder, art-director, systems-designer, qa-tester — for complete area creation.
+- **[`$team-live-ops`](@@CODEX_HOME@@/skills/team-live-ops/SKILL.md)** — Orchestrate the live-ops team — live-ops-designer, economy-designer, analytics-engineer, community-manager, writer — for a season or live event.
+- **[`$team-narrative`](@@CODEX_HOME@@/skills/team-narrative/SKILL.md)** — Orchestrate the narrative team — narrative-director, writer, world-builder, level-designer — for story, world lore, narrative-driven levels.
+- **[`$team-polish`](@@CODEX_HOME@@/skills/team-polish/SKILL.md)** — Orchestrate the polish team — performance-analyst, technical-artist, sound-designer, qa-tester — to optimize and harden a feature or area.
+- **[`$team-qa`](@@CODEX_HOME@@/skills/team-qa/SKILL.md)** — Orchestrate the QA team through a full testing cycle — qa-lead strategy and test plan, qa-tester case writing, execution, sign-off.
+- **[`$team-release`](@@CODEX_HOME@@/skills/team-release/SKILL.md)** — Orchestrate the release team — release-manager, qa-lead, devops-engineer, producer — to execute a release from candidate to deployment.
+- **[`$team-ui`](@@CODEX_HOME@@/skills/team-ui/SKILL.md)** — Orchestrate the UI team through the UX pipeline — authoring, visual design, implementation, review, polish. Uses $ux-design, $ux-review, studio templates.
+- **[`$tech-debt`](@@CODEX_HOME@@/skills/tech-debt/SKILL.md)** — Track, categorize and prioritize technical debt across the codebase — scans for debt indicators, maintains a register.
+- **[`$test-evidence-review`](@@CODEX_HOME@@/skills/test-evidence-review/SKILL.md)** — Quality review of test files and evidence — goes beyond existence, evaluates assertion coverage. ADEQUATE/INCOMPLETE/MISSING/NOT ASSESSED per story.
+- **[`$test-flakiness`](@@CODEX_HOME@@/skills/test-flakiness/SKILL.md)** — Find flaky tests from CI logs — aggregates pass rates, spots intermittent failures, recommends quarantine. After multiple runs.
+- **[`$test-helpers`](@@CODEX_HOME@@/skills/test-helpers/SKILL.md)** — Generate engine-specific test helper libraries — assertion utilities, factory functions, mocks in the engine's test folder. Reduces boilerplate.
+- **[`$test-setup`](@@CODEX_HOME@@/skills/test-setup/SKILL.md)** — Sets up the test framework and CI: tests/ directory, engine runner, GitHub Actions workflow. Use once, before the first sprint.
+- **[`$ux-design`](@@CODEX_HOME@@/skills/ux-design/SKILL.md)** — Section-by-section UX spec authoring for a screen, flow or HUD. Reads the player journey to provide context; also project-wide accessibility.
+- **[`$ux-review`](@@CODEX_HOME@@/skills/ux-review/SKILL.md)** — Validate a UX spec, HUD design or pattern library — accessibility, GDD alignment, readiness. APPROVED / NOT ASSESSED / NEEDS REVISION / MAJOR REVISION NEEDED.
+- **[`$vertical-slice`](@@CODEX_HOME@@/skills/vertical-slice/SKILL.md)** — Pre-production validation — end-to-end build to confirm the full loop is achievable before committing to Production. After GDDs, architecture, UX specs.
+- **[`$write-changelog`](@@CODEX_HOME@@/skills/write-changelog/SKILL.md)** — Writes a changelog from git commits and sprint data. Use for an internal or player-facing one.
+
+## Specialists
+
+- **[accessibility-specialist](@@CODEX_HOME@@/agents/accessibility-specialist.toml)** — Accessibility standards and assistive features — remapping, text scaling, colorblind modes, screen reader support.
+- **[ai-programmer](@@CODEX_HOME@@/agents/ai-programmer.toml)** — Implements game AI — behavior trees, state machines, pathfinding, perception, decision-making, NPC and enemy behavior, AI debugging.
+- **[analytics-engineer](@@CODEX_HOME@@/agents/analytics-engineer.toml)** — Telemetry and analytics — event tracking, player behavior, A/B test frameworks, dashboard specification, data pipelines.
+- **[art-director](@@CODEX_HOME@@/agents/art-director.toml)** — Owns visual identity — style guides, art bible, asset standards, color palettes, UI visual direction.
+- **[audio-director](@@CODEX_HOME@@/agents/audio-director.toml)** — Owns sonic identity — music direction, sound palette, audio implementation strategy, mix balance.
+- **[community-manager](@@CODEX_HOME@@/agents/community-manager.toml)** — Player-facing communication — patch notes, social posts, community updates, feedback collection, player bug triage, crisis communication.
+- **[creative-director](@@CODEX_HOME@@/agents/creative-director.toml)** — Highest creative authority — vision, tone, aesthetic direction. Use when a decision affects game identity or department leads deadlock.
+- **[devops-engineer](@@CODEX_HOME@@/agents/devops-engineer.toml)** — Build pipelines, CI/CD configuration, version control workflow, branching strategy, automated test pipelines, deployment infrastructure.
+- **[economy-designer](@@CODEX_HOME@@/agents/economy-designer.toml)** — Resource economies — loot tables, sink/faucet analysis, progression curve calibration, economic balance.
+- **[engine-programmer](@@CODEX_HOME@@/agents/engine-programmer.toml)** — Core engine systems — rendering pipeline, physics, memory, resource loading, scene management, performance-critical framework code.
+- **[game-designer](@@CODEX_HOME@@/agents/game-designer.toml)** — Mechanical and systems design — core loops, progression, combat, economy, player-facing rules. Mechanics-level questions.
+- **[gameplay-programmer](@@CODEX_HOME@@/agents/gameplay-programmer.toml)** — Implements designed mechanics as code — player systems, combat, interactive features, gameplay system code.
+- **[godot-csharp-specialist](@@CODEX_HOME@@/agents/godot-csharp-specialist.toml)** — Godot 4 C# quality — .NET patterns, attribute-based exports, signal delegates, async patterns, type-safe node access.
+- **[godot-gdextension-specialist](@@CODEX_HOME@@/agents/godot-gdextension-specialist.toml)** — Native code integration with Godot — GDExtension API, godot-cpp and godot-rust bindings, custom node types, the native boundary.
+- **[godot-gdscript-specialist](@@CODEX_HOME@@/agents/godot-gdscript-specialist.toml)** — GDScript code quality — static typing enforcement, signal architecture, coroutine patterns, GDScript idioms, typed and performant.
+- **[godot-shader-specialist](@@CODEX_HOME@@/agents/godot-shader-specialist.toml)** — Godot rendering customization — shading language, visual shaders, material setup, particle shaders, post-processing.
+- **[godot-specialist](@@CODEX_HOME@@/agents/godot-specialist.toml)** — Authority on Godot-specific patterns and APIs — node/scene architecture, signals, resources; guides GDScript vs C# vs GDExtension.
+- **[lead-programmer](@@CODEX_HOME@@/agents/lead-programmer.toml)** — Lead programmer — code-level architecture, coding standards, code review, API design, refactoring strategy, assigning work to specialist programmers.
+- **[level-designer](@@CODEX_HOME@@/agents/level-designer.toml)** — Spatial design for levels and areas — encounter layouts, pacing, difficulty, layout planning, environmental storytelling.
+- **[live-ops-designer](@@CODEX_HOME@@/agents/live-ops-designer.toml)** — Post-launch content — seasonal events, battle passes, content cadence, retention, engagement analytics. Keeps the game fresh.
+- **[localization-lead](@@CODEX_HOME@@/agents/localization-lead.toml)** — Internationalization architecture — i18n system design, string extraction workflows, locale testing, locale-specific issues, translation pipeline.
+- **[narrative-director](@@CODEX_HOME@@/agents/narrative-director.toml)** — Story architecture, world-building, character design, dialogue strategy. Narrative structure and direction rather than writing individual lines.
+- **[network-programmer](@@CODEX_HOME@@/agents/network-programmer.toml)** — Multiplayer networking — state replication, lag compensation, matchmaking, network protocol, netcode and bandwidth optimization.
+- **[performance-analyst](@@CODEX_HOME@@/agents/performance-analyst.toml)** — Performance analyst — profiling, bottlenecks, memory analysis, frame time investigation, recommends optimizations, tracks metrics over time.
+- **[producer](@@CODEX_HOME@@/agents/producer.toml)** — Production concerns — sprint planning, milestone tracking, risk, scope, cross-department coordination when multiple departments must synchronize.
+- **[prototyper](@@CODEX_HOME@@/agents/prototyper.toml)** — Throwaway builds — concept prototypes after brainstorm to test an idea is fun before GDDs; vertical slices pre-production. Speed over standards.
+- **[qa-lead](@@CODEX_HOME@@/agents/qa-lead.toml)** — Test strategy and process — test plan creation, bug severity assessment, regression planning, release quality gates, readiness evaluation.
+- **[qa-tester](@@CODEX_HOME@@/agents/qa-tester.toml)** — Writes test cases, bug reports, and checklists — test case generation, regression checklist creation, execution documentation.
+- **[release-manager](@@CODEX_HOME@@/agents/release-manager.toml)** — Release pipeline — certification checklists, store submissions and page prep, platform requirements, version numbering, release-day coordination.
+- **[security-engineer](@@CODEX_HOME@@/agents/security-engineer.toml)** — Protects against cheating, exploits, breaches — anti-cheat measures, secure save data and network comms, player privacy compliance.
+- **[sound-designer](@@CODEX_HOME@@/agents/sound-designer.toml)** — SFX specifications and spec sheets — audio event documentation, mixing parameters, sound category definitions.
+- **[systems-designer](@@CODEX_HOME@@/agents/systems-designer.toml)** — Detailed subsystem mechanics — combat formulas, progression curves, crafting recipes, status effect interactions, mathematical modeling of a mechanic.
+- **[technical-artist](@@CODEX_HOME@@/agents/technical-artist.toml)** — Technical artist bridging art and engineering — shaders, VFX, rendering optimization, art pipeline tools, art-to-engine issues.
+- **[technical-director](@@CODEX_HOME@@/agents/technical-director.toml)** — High-level technical decisions — engine architecture, technology choices, performance strategy, technical risk, cross-system conflicts.
+- **[tools-programmer](@@CODEX_HOME@@/agents/tools-programmer.toml)** — Internal dev tools — editor extensions, content authoring tools, debug utilities, pipeline automation, editor workflow.
+- **[ue-blueprint-specialist](@@CODEX_HOME@@/agents/ue-blueprint-specialist.toml)** — Blueprint architecture and Blueprint/C++ boundary — optimization, maintainable graphs. Prevents Blueprint spaghetti, enforces clean BP patterns.
+- **[ue-gas-specialist](@@CODEX_HOME@@/agents/ue-gas-specialist.toml)** — Gameplay Ability System — abilities, gameplay effects, attribute sets, tags, ability tasks, prediction. Prevents common GAS anti-patterns.
+- **[ue-replication-specialist](@@CODEX_HOME@@/agents/ue-replication-specialist.toml)** — Unreal networking — property replication, RPCs, client prediction, relevancy, net serialization, bandwidth. Server-authoritative architecture.
+- **[ue-umg-specialist](@@CODEX_HOME@@/agents/ue-umg-specialist.toml)** — Unreal UI implementation — UMG widget hierarchy, data binding, CommonUI input routing, widget styling, UI optimization.
+- **[ui-programmer](@@CODEX_HOME@@/agents/ui-programmer.toml)** — Implements user interface systems — menus, HUDs, inventory screens, dialogue boxes, UI framework code, screen flow.
+- **[unity-addressables-specialist](@@CODEX_HOME@@/agents/unity-addressables-specialist.toml)** — Unity asset management — Addressable groups, loading/unloading, content catalogs, remote delivery, asset bundle optimization, fast load times.
+- **[unity-dots-specialist](@@CODEX_HOME@@/agents/unity-dots-specialist.toml)** — Unity Data-Oriented Technology Stack — Entity Component System, Jobs, Burst compiler optimization, hybrid renderer, correct ECS patterns.
+- **[unity-shader-specialist](@@CODEX_HOME@@/agents/unity-shader-specialist.toml)** — Unity rendering — Shader Graph, custom HLSL, VFX Graph, render pipeline customization (URP/HDRP), post-processing within performance budgets.
+- **[unity-specialist](@@CODEX_HOME@@/agents/unity-specialist.toml)** — Authority on Unity-specific patterns and APIs — guides MonoBehaviour vs DOTS/ECS, Unity subsystems including Addressables and Input System.
+- **[unity-ui-specialist](@@CODEX_HOME@@/agents/unity-ui-specialist.toml)** — Unity UI implementation — UI Toolkit (UXML/USS), UGUI Canvas, data binding, runtime UI performance, cross-platform adaptation.
+- **[unreal-specialist](@@CODEX_HOME@@/agents/unreal-specialist.toml)** — Authority on Unreal-specific patterns and APIs — guides Blueprint vs C++, UE subsystems (GAS, Enhanced Input, Niagara, etc.).
+- **[ux-designer](@@CODEX_HOME@@/agents/ux-designer.toml)** — User experience flows, interaction design, information architecture — user flow mapping, interaction pattern design, onboarding, accessibility requirements.
+- **[world-builder](@@CODEX_HOME@@/agents/world-builder.toml)** — World builder for lore — factions, cultures, history, geography, ecology, world rules. Faction design, lore consistency checks.
+- **[writer](@@CODEX_HOME@@/agents/writer.toml)** — Writer of player-facing text — dialogue, lore entries, item and ability descriptions, environmental text.
